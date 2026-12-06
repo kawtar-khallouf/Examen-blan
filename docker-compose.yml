@@ -47,8 +47,24 @@ services:
       - kafka_data:/var/lib/kafka/data
     restart: unless-stopped
 
+  # MYSQL : stockage des projections CQRS
+  mysql:
+    image: mysql:8.4
+    container_name: commerce-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: customer_db
+      MYSQL_USER: commerce
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: unless-stopped
+
 volumes:
   axon_data:
   axon_events:
   axon_logs:
   kafka_data:
+  mysql_data:
