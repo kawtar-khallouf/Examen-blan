@@ -32,7 +32,7 @@ Launch 'inventory-command-service' 8083
 Launch 'inventory-query-service' 8084
 Launch 'order-command-service' 8085
 Launch 'order-query-service' 8086
-Launch 'api-gateway' 8080
+Launch 'api-gateway' 8090
 Write-Host 'Verifier Eureka: http://localhost:8761' -ForegroundColor Cyan
 Write-Host 'Verifier Config: http://localhost:8888/api-gateway/default' -ForegroundColor Cyan
-Write-Host 'Verifier Gateway: http://localhost:8080/api/customer-query/customers' -ForegroundColor Cyan
+Write-Host 'Verifier Gateway: http://localhost:8090/api/customer-query/customers' -ForegroundColor Cyan
