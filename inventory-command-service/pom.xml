@@ -24,6 +24,17 @@
         <axon.version>4.13.2</axon.version>
     </properties>
 
+        <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>2026.0.0</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
     <dependencies>
 
         <!-- Spring Web MVC -->
@@ -70,7 +81,11 @@
             <scope>test</scope>
         </dependency>
 
-    </dependencies>
+            <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+        </dependency>
+</dependencies>
 
     <build>
         <plugins>
